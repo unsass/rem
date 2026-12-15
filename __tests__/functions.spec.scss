@@ -70,5 +70,21 @@
                 }
             }
         }
+
+        @include it("Should keep the commas of a list of single values.") {
+            @include assert {
+                @include output {
+                    .test {
+                        background-size: rem.convert((10px, 20px));
+                    }
+                }
+
+                @include expect {
+                    .test {
+                        background-size: 0.625rem, 1.25rem;
+                    }
+                }
+            }
+        }
     }
 }

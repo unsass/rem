@@ -93,7 +93,7 @@
         @if meta.type-of($value) == "number" and $value != 0 {
             $result: list.append($result, math.div($value, $baseline) * 1rem);
         } @else if meta.type-of($value) == "list" {
-            $result: list.append($result, convert($value...), $separator);
+            $result: list.append($result, list.join((), convert($value...), list.separator($value)), $separator);
         } @else {
             $result: list.append($result, $value);
         }
