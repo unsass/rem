@@ -9,6 +9,23 @@
 @use "./variables";
 
 ///
+/// Validate the configured baseline and return it without unit.
+///
+/// @return {number} The baseline, unitless.
+///
+/// @access private
+///
+@function _baseline() {
+    $baseline: variables.$baseline;
+
+    @if meta.type-of($baseline) != "number" or (not math.is-unitless($baseline) and math.unit($baseline) != "px") or $baseline <= 0 {
+        @error "Invalid `$baseline` value `#{$baseline}`. Choose a positive number in `px` or without unit instead.";
+    }
+
+    @return strip-unit.strip($baseline);
+}
+
+///
 /// @example - scss
 ///   .foo {
 ///     font-size: rem.convert(16px);
@@ -53,7 +70,7 @@
 ///
 @function convert($values...) {
     $result: ();
-    $baseline: strip-unit.strip(variables.$baseline);
+    $baseline: _baseline();
     $separator: list.separator($values);
 
     @each $value in $values {
@@ -79,5 +96,5 @@
 /// @see {function} strip-unit.strip
 ///
 @function baseline($percentage: 100%) {
-    @return math.div($percentage, 16) * strip-unit.strip(variables.$baseline);
+    @return math.div($percentage, 16) * _baseline();
 }
