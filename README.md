@@ -1,26 +1,22 @@
-# Rem
+# @unsass/rem
 
-[![Version](https://flat.badgen.net/npm/v/@unsass/rem)](https://www.npmjs.com/package/@unsass/rem)
-[![Downloads](https://flat.badgen.net/npm/dt/@unsass/rem)](https://www.npmjs.com/package/@unsass/rem)
-[![License](https://flat.badgen.net/npm/license/@unsass/rem)](https://www.npmjs.com/package/@unsass/rem)
+[![npm version](https://img.shields.io/npm/v/@unsass/rem?style=flat-square)](https://www.npmjs.com/package/@unsass/rem)
+[![npm downloads](https://img.shields.io/npm/dm/@unsass/rem?style=flat-square)](https://www.npmjs.com/package/@unsass/rem)
+[![License](https://img.shields.io/npm/l/@unsass/rem?style=flat-square)](https://github.com/unsass/rem/blob/main/LICENSE.md)
+[![Docs](https://img.shields.io/badge/docs-unsass.dev-blue?style=flat-square)](https://unsass.dev/rem/getting-started)
 
-## Introduction
+[![@unsass/rem](https://raw.githubusercontent.com/unsass/rem/main/.github/banner.svg)](https://unsass.dev/rem/getting-started)
 
-A small Sass toolkit for working with `rem` units. Convert `px` values to `rem` against a configurable baseline, and
-emit ready-to-use declarations with concise, composable functions and mixins so root-relative sizing stays readable and
-consistent.
+A Sass toolkit for expressing CSS lengths in `rem`, converting from pixels against a single, configurable
+baseline.
 
-<div align="center">
-
-![Rem](.github/banner.svg)
-
-</div>
-
-## Installing
+## Installation
 
 ```shell
 npm install @unsass/rem
 ```
+
+Requires Dart Sass `>= 1.95.0`.
 
 ## Usage
 
@@ -29,122 +25,49 @@ npm install @unsass/rem
 
 .foo {
     font-size: rem.convert(16px);
+    @include rem.declaration(margin, 20px 30px);
 }
 ```
 
 ```css
 .foo {
     font-size: 1rem;
+    margin: 1.25rem 1.875rem;
 }
 ```
 
-### Options
+## Configuration
 
-| Option      | Description                                                            |
-|-------------|-----------------------------------------------------------------------|
-| `$baseline` | Baseline reference used for the conversion, in `px`. Default: `16px`. |
+Set the baseline — the pixel value of `1rem`, `16px` by default — on import:
 
 ```scss
 @use "@unsass/rem" with (
-    $baseline: 10px
+    $baseline: 16px
 );
 ```
 
-### Top-level config override
+See [Configuration](https://unsass.dev/rem/configuration) for every option.
 
-A module can only be configured once with `@use ... with`. If the baseline is already configured at the top level (by
-another dependency, for example), use the `config()` mixin instead to override it at runtime.
+## API
 
-See the [official documentation](https://sass-lang.com/documentation/at-rules/use#with-mixins) about overriding
-configuration with mixins.
+### Mixins
 
-```scss
-@use "@unsass/rem";
+| Mixin | Description |
+|---|---|
+| [`declaration($property, $value, $important)`](https://unsass.dev/rem/mixins#declaration-property-value-important) | Emits a `rem`-converted declaration. |
+| [`baseline($important)`](https://unsass.dev/rem/mixins#baseline-important) | Root `font-size` matching the baseline. |
+| [`config($baseline)`](https://unsass.dev/rem/mixins#config-baseline) | Sets the baseline at runtime. |
 
-@include rem.config(10px);
-```
+### Functions
 
-## Mixins
+| Function | Description |
+|---|---|
+| [`convert($values...)`](https://unsass.dev/rem/functions#convert-values) | Converts pixel values to `rem`. |
 
-### `declaration($property, $value, $important)`
+## Documentation
 
-Emits a declaration for `$property`, converting the `px` values of `$value` to `rem` against the configured `$baseline`.
-Pass `$important: true` to append `!important`.
+Full reference, examples and best practices on **[unsass.dev](https://unsass.dev/rem/getting-started)**.
 
-```scss
-@use "@unsass/rem";
+## License
 
-.foo {
-    @include rem.declaration(font-size, 16px); // Single value.
-    @include rem.declaration(margin, 20px 30px); // Multiple values.
-    @include rem.declaration(border, 1px solid darkcyan); // Multiple mixed values.
-    @include rem.declaration(box-shadow, (0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75))); // Comma-separated values.
-}
-```
-
-```css
-.foo {
-    font-size: 1rem;
-    margin: 1.25rem 1.875rem;
-    border: 0.0625rem solid darkcyan;
-    box-shadow: 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75), inset 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75);
-}
-```
-
-### `baseline($important)`
-
-Emits a `font-size` declaration that sets the document baseline so that `1rem` matches the configured `$baseline`. With
-the default `16px` baseline it resolves to `100%`. Pass `$important: true` to append `!important`.
-
-```scss
-@use "@unsass/rem";
-
-html,
-body {
-    @include rem.baseline;
-}
-```
-
-```css
-html,
-body {
-    font-size: 100%;
-}
-```
-
-### `config($baseline)`
-
-Overrides the top-level `@use ... with` configuration at runtime.
-
-```scss
-@use "@unsass/rem";
-
-@include rem.config(10px);
-```
-
-## Functions
-
-### `convert($values…)`
-
-Converts one or more `px` values to `rem` against the configured `$baseline`. Non-numeric values pass through unchanged,
-so mixed and comma-separated values are supported.
-
-```scss
-@use "@unsass/rem";
-
-.foo {
-    font-size: rem.convert(16px); // Single value.
-    margin: rem.convert(20px 30px); // Multiple values.
-    border: rem.convert(1px solid darkcyan); // Multiple mixed values.
-    box-shadow: rem.convert(0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75)); // Comma-separated values.
-}
-```
-
-```css
-.foo {
-    font-size: 1rem;
-    margin: 1.25rem 1.875rem;
-    border: 0.0625rem solid darkcyan;
-    box-shadow: 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75), inset 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75);
-}
-```
+[MIT](https://github.com/unsass/rem/blob/main/LICENSE.md)
