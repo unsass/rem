@@ -8,6 +8,8 @@
 @use "./variables";
 
 ///
+/// Emit a declaration whose value is converted to `rem`.
+///
 /// @example - scss
 ///   .foo {
 ///     @include rem.declaration(font-size, 16px);
@@ -48,13 +50,21 @@
 ///     box-shadow: 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75), inset 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75);
 ///   }
 ///
+/// @param {string} $property - CSS property name.
+/// @param {*} $value - Pixel value(s) to convert.
+/// @param {boolean} $important [false] - Append `!important` when `true`.
+///
 /// @see {mixin} css.declaration
 /// @see {function} functions.convert
+///
+/// @access public
 ///
 @mixin declaration($property, $value, $important: false) {
     @include css.declaration($property, functions.convert($value), $important);
 }
 
+///
+/// Emit a root `font-size` that maps `1rem` to the configured baseline.
 ///
 /// @example - scss
 ///   html,
@@ -68,16 +78,26 @@
 ///     font-size: 100%;
 ///   }
 ///
+/// @param {boolean} $important [false] - Append `!important` when `true`.
+///
 /// @see {mixin} css.declaration
 /// @see {function} functions.baseline
+///
+/// @access public
 ///
 @mixin baseline($important: false) {
     @include css.declaration(font-size, functions.baseline(), $important);
 }
 
 ///
+/// Set the baseline at runtime, when `@use ... with` is not available.
+///
 /// @example - scss
 ///   @include config(10px);
+///
+/// @param {number} $baseline [null] - The new baseline, in `px` or unitless.
+///
+/// @access public
 ///
 @mixin config($baseline: null) {
     @if $baseline {

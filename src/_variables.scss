@@ -2,4 +2,11 @@
 //                                           VARIABLES                                           //
 // ============================================================================================= //
 
+///
+/// The pixel value of `1rem`, overridable via `@use ... with`.
+///
+/// @type number
+///
+/// @access public
+///
 $baseline: 16px !default;
