@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.6.1](https://github.com/unsass/rem/compare/v2.6.0...v2.6.1) (2026-12-16)
+
+### Bug Fixes
+
+* **functions:** keep commas in a list of single values ([eb1bce7](https://github.com/unsass/rem/commit/eb1bce77c71f84237bb28a848e8cda9104f926b1))
+* **functions:** validate the $baseline value ([f35efa5](https://github.com/unsass/rem/commit/f35efa5dd3624d3f08d6d0f94c300a33927e2c02))
+
 ## [2.6.0](https://github.com/unsass/rem/compare/v2.5.0...v2.6.0) (2026-09-19)
 
 ### Dependencies
