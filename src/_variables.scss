@@ -3,7 +3,12 @@
 // ============================================================================================= //
 
 ///
-/// The pixel value of `1rem`, overridable via `@use ... with`.
+/// The pixel value of `1rem`, a positive number in `px` or unitless.
+///
+/// @example scss
+///   @use "@unsass/rem" with (
+///     $baseline: 10px
+///   );
 ///
 /// @type number
 ///

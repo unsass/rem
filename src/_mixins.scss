@@ -10,42 +10,42 @@
 ///
 /// Emit a declaration whose value is converted to `rem`.
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
 ///     @include rem.declaration(font-size, 16px);
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     font-size: 1rem;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
 ///     @include rem.declaration(margin, 20px 30px);
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     margin: 1.25rem 1.875rem;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
 ///     @include rem.declaration(border, 1px solid darkcyan);
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     border: 0.0625rem solid darkcyan;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
 ///     @include rem.declaration(box-shadow, (0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75)));
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     box-shadow: 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75), inset 0 0 0.625rem 0.3125rem rgba(0, 139, 139, 0.75);
 ///   }
@@ -54,8 +54,9 @@
 /// @param {*} $value - Pixel value(s) to convert.
 /// @param {boolean} $important [false] - Append `!important` when `true`.
 ///
-/// @see {mixin} css.declaration
-/// @see {function} functions.convert
+/// @see {function} convert
+///
+/// @link https://unsass.dev/css/mixins#declaration-property-value-important
 ///
 /// @access public
 ///
@@ -66,13 +67,13 @@
 ///
 /// Emit a root `font-size` that maps `1rem` to the configured baseline.
 ///
-/// @example - scss
+/// @example scss
 ///   html,
 ///   body {
 ///     @include rem.baseline;
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   html,
 ///   body {
 ///     font-size: 100%;
@@ -80,8 +81,9 @@
 ///
 /// @param {boolean} $important [false] - Append `!important` when `true`.
 ///
-/// @see {mixin} css.declaration
-/// @see {function} functions.baseline
+/// @see {variable} baseline
+///
+/// @link https://unsass.dev/css/mixins#declaration-property-value-important
 ///
 /// @access public
 ///
@@ -92,10 +94,14 @@
 ///
 /// Set the baseline at runtime, when `@use ... with` is not available.
 ///
-/// @example - scss
-///   @include config(10px);
+/// The value is validated when a conversion uses it.
 ///
-/// @param {number} $baseline [null] - The new baseline, in `px` or unitless.
+/// @example scss
+///   @include rem.config(10px);
+///
+/// @param {number} $baseline [null] - The new baseline, a positive number in `px` or unitless.
+///
+/// @see {variable} baseline
 ///
 /// @access public
 ///
